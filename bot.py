@@ -25,7 +25,8 @@
     tests - Список тестов
     help - Помощь
 """
-
+from flask import Flask
+import threading
 import json
 import os
 from telegram import (
@@ -353,5 +354,19 @@ def main():
     print("✅ Бот запущен! Ctrl+C для остановки.")
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "I'm alive"
+
+def run():
+    app.run(host='0.0.0.0', port=10000)
+
+def keep_alive():
+    t = threading.Thread(target=run)
+    t.start()
+
 if __name__ == "__main__":
+    keep_alive()
     main()
